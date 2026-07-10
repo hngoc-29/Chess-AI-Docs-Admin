@@ -1,36 +1,157 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Chess Online - Next.js Web Platform
 
-## Getting Started
+Complete Next.js 14 web platform with admin console, documentation, and SEO optimization.
 
-First, run the development server:
+## 🚀 Features
+
+### Public Site
+- ✅ Landing page with SEO optimization
+- ✅ OpenGraph tags & Twitter Cards
+- ✅ Installation guide (Android/iOS/Web/Desktop)
+- ✅ Responsive design with Tailwind CSS
+- ✅ Dark mode support
+
+### Admin Console (Hidden Route: `/console`)
+- ✅ Secure authentication with JWT
+- ✅ Role-based access control (admin/moderator)
+- ✅ Dashboard with real-time statistics
+- ✅ User management (ban/unban, role changes)
+- ✅ Campaign levels CRUD operations
+- ✅ Protected routes with auto-redirect
+
+### SEO & Performance
+- ✅ Next.js 14 App Router with SSR/SSG
+- ✅ Metadata API for SEO
+- ✅ JSON-LD structured data
+- ✅ Optimized images and fonts
+
+## 📦 Installation
 
 ```bash
+# Install dependencies
+npm install
+
+# Setup environment
+cp .env.local.example .env.local
+# Edit .env.local with your configuration
+
+# Run development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Server runs at: `http://localhost:3000`
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🔧 Configuration
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Environment Variables (.env.local)
 
-## Learn More
+```env
+# Backend API
+NEXT_PUBLIC_API_URL=http://localhost:8080
 
-To learn more about Next.js, take a look at the following resources:
+# Admin Setup (keep secret!)
+ADMIN_SETUP_SECRET=your-secret-key-here
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+# Site Configuration
+NEXT_PUBLIC_SITE_URL=http://localhost:3000
+NEXT_PUBLIC_ADMIN_ROUTE=console
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 👤 Creating Admin User
 
-## Deploy on Vercel
+**Important:** Create admin via setup script (NOT SQL shell):
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+# Run setup script
+npx tsx scripts/setup-admin.ts
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+# Script prompts for:
+# 1. ADMIN_SETUP_SECRET (from .env.local)
+# 2. Admin email
+# 3. Admin password
+# 4. Display name
+
+# Then follow instructions to update database
+```
+
+## 🎨 Project Structure
+
+```
+chess-web/
+├── app/
+│   ├── layout.tsx              # Root layout with SEO
+│   ├── page.tsx                # Landing page
+│   ├── install/                # Installation guide
+│   └── console/                # Admin console (hidden)
+│       ├── page.tsx            # Dashboard
+│       ├── users/              # User management
+│       └── levels/             # Level management
+├── components/
+│   ├── navigation.tsx          # Public navigation
+│   ├── admin-sidebar.tsx       # Admin navigation
+│   └── protected-route.tsx     # Auth guard
+├── lib/
+│   ├── config.ts               # Site configuration
+│   ├── metadata.ts             # SEO helpers
+│   ├── api.ts                  # API client
+│   └── auth-store.ts           # Auth state (Zustand)
+└── scripts/
+    └── setup-admin.ts          # Admin creation script
+```
+
+## 🔐 Security Features
+
+1. **Hidden Admin Route:** `/console` not shown in public navigation
+2. **Setup Script Security:** Requires `ADMIN_SETUP_SECRET` to create admin
+3. **Protected Routes:** Auto-redirect to login if not authenticated
+4. **Role Checking:** Server-side role verification
+5. **JWT Authentication:** Secure token-based auth
+
+## 📝 Usage
+
+### Access Admin Console
+
+1. Navigate to `http://localhost:3000/console` (hidden route)
+2. Login with admin credentials
+3. Access dashboard, users, levels management
+
+### Manage Users
+
+- Search and filter users
+- Change user roles (user → moderator → admin)
+- Ban/unban users with reasons
+- View user statistics
+
+### Manage Campaign Levels
+
+- Create new levels with FEN positions
+- Edit existing levels
+- Publish/unpublish levels
+- Set difficulty and AI strength
+- Delete levels (with confirmation)
+
+## 🚀 Deployment
+
+```bash
+# Build for production
+npm run build
+
+# Start production server
+npm start
+```
+
+## 📚 Tech Stack
+
+- **Framework:** Next.js 14 (App Router)
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS
+- **State:** Zustand (auth), React Query (server state)
+- **UI:** Lucide Icons, Sonner (toasts)
+- **API:** Axios with interceptors
+
+## 🎯 Next Steps
+
+- [ ] Add documentation pages
+- [ ] Implement matches monitoring
+- [ ] Add analytics dashboard
+- [ ] Email notifications
