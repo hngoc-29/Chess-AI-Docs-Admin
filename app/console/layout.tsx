@@ -21,7 +21,7 @@ export default function AdminLayout({
         <ProtectedRoute>
             <div className="flex h-screen">
                 <AdminSidebar />
-                <main className="flex-1 overflow-y-auto bg-white">
+                <main className="flex-1 overflow-y-auto bg-background">
                     <div className="container py-8">
                         {children}
                     </div>

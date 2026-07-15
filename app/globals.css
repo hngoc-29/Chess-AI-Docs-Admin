@@ -3,24 +3,145 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+
+  --card: #ffffff;
+  --card-foreground: #171717;
+  --popover: #ffffff;
+  --popover-foreground: #171717;
+
+  /* Deep navy rather than the generic Tailwind blue-600 default - reads
+     as "formal admin tool" rather than "generic SaaS". White text on
+     this passes WCAG AAA (>10:1 contrast). */
+  --primary: #1e2a4a;
+  --primary-foreground: #ffffff;
+
+  --secondary: #f1f5f9;
+  --secondary-foreground: #171717;
+
+  --muted: #f1f5f9;
+  /* This was the actual contrast bug: no --muted-foreground existed at
+     all before, so every `text-muted-foreground` element - descriptions,
+     table sub-text, sidebar labels, timestamps, used throughout /console
+     - had no color rule generated for it and fell back to whatever the
+     browser/parent inherited. zinc-600 keeps the "secondary text" visual
+     hierarchy while staying ~7:1 contrast on white (comfortably above
+     the 4.5:1 WCAG AA minimum for normal text). */
+  --muted-foreground: #52525b;
+
+  --accent: #f4f4f5;
+  --accent-foreground: #171717;
+
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+
+  --border: #e4e4e7;
+  --input: #e4e4e7;
+  --ring: #3b4a73;
+
+  /* --- Signature palette: "Arbiter" ---
+     The console's job is officiating the platform - moderation, pairing
+     oversight, ratings - so the reference point is a tournament arbiter's
+     table, not a generic SaaS dashboard: a navy scoresheet ledger, brass
+     rating medals, and a felt-table teal for anything live. Used
+     deliberately (nav rail + a few accents), not painted across every
+     component - see admin-sidebar.tsx for the one bold move. */
+  --sidebar: #141b30;
+  --sidebar-foreground: #e8e6df;
+  --sidebar-muted: #8b93ab;
+  --sidebar-border: #232c48;
+
+  /* Brass/medal gold - Elo, ratings, "you are here" states. Never used for
+     body text (fails contrast on white); reserved for accents, borders,
+     icons, and dark surfaces where it's set against navy or ink. */
+  --gold: #c08a34;
+  --gold-foreground: #141b30;
+
+  /* Felt-table teal - live games, online/connected states. Kept separate
+     from --destructive red and --gold so all three read as distinct
+     signals at a glance in a matches table (live / warning / rated). */
+  --signal: #0d7d72;
+  --signal-foreground: #ffffff;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-muted: var(--sidebar-muted);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-gold: var(--gold);
+  --color-gold-foreground: var(--gold-foreground);
+  --color-signal: var(--signal);
+  --color-signal-foreground: var(--signal-foreground);
+  /* layout.tsx loads Space Grotesk / IBM Plex Sans / IBM Plex Mono into
+     --font-display / --font-body / --font-mono-data. This block previously
+     pointed font-sans/font-mono at --font-geist-sans/--font-geist-mono,
+     which are never defined anywhere (leftover from the default Next.js
+     template) - so those three fonts were being loaded but the `font-sans`
+     / `font-mono` utility classes used throughout /console never actually
+     applied them; text was silently falling back to the browser default.
+     --font-display is newly exposed here too, for headings (see
+     admin-sidebar.tsx, console/page.tsx). */
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-mono-data);
+  --font-display: var(--font-display);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;
     --foreground: #ededed;
+    /* Only base background/foreground had a dark variant before, and
+       nothing in /console currently uses `dark:` variants - leaving the
+       rest unset here rather than guessing a full dark palette that
+       can't be visually verified in this environment. */
   }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body), Arial, Helvetica, sans-serif;
+}
+
+/* Data columns (Elo, timestamps, room/match IDs) use the mono face with
+   tabular figures so digits align vertically down a column - the same
+   reason a scoresheet or pairing chart lines its numbers up. */
+.font-mono {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Quality floor: visible keyboard focus everywhere, not just on inputs. */
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

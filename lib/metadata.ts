@@ -31,7 +31,9 @@ export function generateMetadata({
     return {
         title: fullTitle,
         description,
-        keywords: siteConfig.keywords,
+        // siteConfig is `as const`, so `keywords` is a readonly tuple;
+        // Next.js's Metadata.keywords wants a plain mutable string[].
+        keywords: [...siteConfig.keywords],
         authors: [{ name: siteConfig.author }],
         creator: siteConfig.author,
         publisher: siteConfig.author,

@@ -10,7 +10,6 @@ import {
     Map,
     BarChart3,
     LogOut,
-    ChevronRight
 } from "lucide-react";
 
 const navItems = [
@@ -46,24 +45,39 @@ export function AdminSidebar() {
     };
 
     return (
-        <div className="flex h-full w-64 flex-col border-r bg-gray-50">
+        <div className="relative flex h-full w-64 flex-col bg-sidebar text-sidebar-foreground">
+            {/* Signature: a ruled edge of tick marks, like the minute marks on a
+                tournament clock face or the coordinate ticks along a board's
+                edge. Purely decorative, kept to this one spot. */}
+            <div
+                className="absolute right-0 top-0 h-full w-px opacity-60"
+                style={{
+                    backgroundImage:
+                        "repeating-linear-gradient(to bottom, var(--gold) 0px, var(--gold) 3px, transparent 3px, transparent 12px)",
+                }}
+                aria-hidden="true"
+            />
+
             {/* Header */}
-            <div className="border-b p-6">
-                <Link href="/" className="flex items-center gap-2">
-                    <span className="text-2xl">♔</span>
+            <div className="border-b border-sidebar-border p-6">
+                <Link href="/" className="flex items-center gap-3">
+                    <span
+                        className="flex h-9 w-9 items-center justify-center rounded-full border text-lg"
+                        style={{ borderColor: "var(--gold)", color: "var(--gold)" }}
+                    >
+                        ♔
+                    </span>
                     <div>
-                        <div className="font-bold text-lg">{siteConfig.name}</div>
-                        <div className="text-xs text-muted-foreground">Admin Console</div>
+                        <div className="font-display text-base font-bold leading-tight">{siteConfig.name}</div>
+                        <div className="text-xs uppercase tracking-wide text-sidebar-muted">Admin Console</div>
                     </div>
                 </Link>
             </div>
 
             {/* User Info */}
-            <div className="border-b p-4">
-                <div className="text-sm font-medium">{user?.displayName || user?.email}</div>
-                <div className="text-xs text-muted-foreground capitalize">
-                    {user?.role || "admin"}
-                </div>
+            <div className="border-b border-sidebar-border p-4">
+                <div className="truncate text-sm font-medium">{user?.displayName || user?.email}</div>
+                <div className="text-xs capitalize text-sidebar-muted">{user?.role || "admin"}</div>
             </div>
 
             {/* Navigation */}
@@ -76,26 +90,25 @@ export function AdminSidebar() {
                         <Link
                             key={item.href}
                             href={item.href}
-                            className={`flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${isActive
-                                    ? "bg-primary text-primary-foreground"
-                                    : "text-muted-foreground hover:bg-gray-100 hover:text-foreground"
+                            className={`flex items-center gap-3 rounded-r-md border-l-2 px-3 py-2 text-sm font-medium transition-colors ${isActive
+                                    ? "border-l-[var(--gold)] bg-white/5 text-[var(--gold)]"
+                                    : "border-l-transparent text-sidebar-muted hover:border-l-white/20 hover:bg-white/5 hover:text-sidebar-foreground"
                                 }`}
                         >
-                            <Icon className="h-5 w-5" />
+                            <Icon className="h-4.5 w-4.5" />
                             {item.title}
-                            {isActive && <ChevronRight className="ml-auto h-4 w-4" />}
                         </Link>
                     );
                 })}
             </nav>
 
             {/* Logout */}
-            <div className="border-t p-4">
+            <div className="border-t border-sidebar-border p-4">
                 <button
                     onClick={handleLogout}
-                    className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-gray-100 hover:text-foreground transition-colors"
+                    className="flex w-full items-center gap-3 rounded-md px-3 py-2 text-sm font-medium text-sidebar-muted transition-colors hover:bg-white/5 hover:text-sidebar-foreground"
                 >
-                    <LogOut className="h-5 w-5" />
+                    <LogOut className="h-4.5 w-4.5" />
                     Logout
                 </button>
             </div>

@@ -1,5 +1,6 @@
 import axios from "axios";
 import { siteConfig } from "./config";
+import { useAuthStore } from "./auth-store";
 
 // Create axios instance
 export const apiClient = axios.create({
@@ -26,8 +27,13 @@ apiClient.interceptors.response.use(
     (response) => response,
     (error) => {
         if (error.response?.status === 401) {
-            localStorage.removeItem("token");
-            localStorage.removeItem("user");
+            // Goes through the store's logout() rather than clearing
+            // localStorage directly, so the raw "token" key AND the
+            // Zustand-persisted "auth-storage" key are cleared together.
+            // Previously only the raw key was cleared here, so a stale
+            // "auth-storage" could still say isAuthenticated: true on the
+            // next page load even though the token had just been evicted.
+            useAuthStore.getState().logout();
             window.location.href = `/${siteConfig.adminRoute}/login`;
         }
         return Promise.reject(error);
@@ -87,6 +93,14 @@ export const adminUsersApi = {
 export const adminStatsApi = {
     getStats: async () => {
         const { data } = await apiClient.get("/api/admin/stats");
+        return data;
+    },
+};
+
+// Admin Matches API
+export const adminMatchesApi = {
+    getMatches: async (params?: { page?: number; limit?: number; rated?: boolean }) => {
+        const { data } = await apiClient.get("/api/admin/matches", { params });
         return data;
     },
 };

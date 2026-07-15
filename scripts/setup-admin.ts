@@ -126,7 +126,11 @@ async function main() {
         console.log("✅ User authenticated");
 
         // Show manual role update step
-        await updateUserRole(loginResult.userId || email, loginResult.token);
+        // loginResult is { user: { id, email, displayName, elo }, accessToken, refreshToken } -
+        // there is no top-level userId/token field. Reading those directly
+        // previously printed "UPDATE users SET role = 'admin' WHERE id = 'undefined';",
+        // a query that would silently match zero rows.
+        await updateUserRole(loginResult.user.id, loginResult.accessToken);
 
         console.log("✅ Setup script completed!");
         console.log("\nNext steps:");
