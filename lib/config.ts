@@ -13,9 +13,9 @@ export const siteConfig = {
 
     // Social links
     links: {
-        github: "https://github.com/yourusername/chess-online",
-        discord: "https://discord.gg/chess-online",
-        twitter: "https://twitter.com/chessonline",
+        github: "https://github.com/hngoc-29/Chess-AI-Docs-Admin",
+        discord: "https://discord.gg/kings-gambit",
+        twitter: "https://twitter.com/kings-gambit",
     },
 
     // SEO
@@ -30,6 +30,7 @@ export const siteConfig = {
         "chess campaign",
         "learn chess",
         "chess strategy",
+        "king's gambit"
     ],
 
     // OpenGraph images
@@ -37,7 +38,7 @@ export const siteConfig = {
 
     // App info
     version: "1.0.0",
-    author: "Chess Online Team",
+    author: "hngoc",
 
     // Features
     features: [

@@ -10,16 +10,18 @@ export default function UsersPage() {
     const [page, setPage] = useState(1);
     const [search, setSearch] = useState("");
     const [roleFilter, setRoleFilter] = useState("");
+    const [providerFilter, setProviderFilter] = useState("");
     const queryClient = useQueryClient();
 
     const { data, isLoading } = useQuery({
-        queryKey: ["admin-users", page, search, roleFilter],
+        queryKey: ["admin-users", page, search, roleFilter, providerFilter],
         queryFn: () =>
             adminUsersApi.getUsers({
                 page,
                 limit: 20,
                 search,
                 role: roleFilter,
+                provider: providerFilter,
             }),
     });
 
@@ -99,6 +101,17 @@ export default function UsersPage() {
                     <option value="moderator">Moderator</option>
                     <option value="admin">Admin</option>
                 </select>
+                <select
+                    value={providerFilter}
+                    onChange={(e) => setProviderFilter(e.target.value)}
+                    className="rounded-lg border px-4 py-2 focus:outline-none focus:ring-2 focus:ring-ring"
+                >
+                    <option value="">All Sign-in Methods</option>
+                    <option value="email">Email</option>
+                    <option value="google">Google</option>
+                    <option value="facebook">Facebook</option>
+                    <option value="guest">Guest</option>
+                </select>
             </div>
 
             {/* Users Table */}
@@ -140,8 +153,9 @@ export default function UsersPage() {
                                                     Bot
                                                 </span>
                                             )}
+                                            {!user.is_bot && <ProviderBadge provider={user.auth_provider} />}
                                         </div>
-                                        <div className="text-sm text-muted-foreground">{user.email}</div>
+                                        <div className="text-sm text-muted-foreground">{user.email ?? "\u2014"}</div>
                                     </td>
                                     <td className="px-6 py-4">
                                         <span
@@ -229,5 +243,18 @@ export default function UsersPage() {
                 </div>
             </div>
         </div>
+    );
+}
+
+function ProviderBadge({ provider }: { provider?: string }) {
+    const labels: Record<string, string> = { google: "G", facebook: "f", guest: "Guest" };
+    if (!provider || provider === "email" || !labels[provider]) return null;
+    return (
+        <span
+            className="rounded border border-border px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground"
+            title={`Signed in with ${provider}`}
+        >
+            {labels[provider]}
+        </span>
     );
 }

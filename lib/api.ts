@@ -63,6 +63,7 @@ export const adminUsersApi = {
         limit?: number;
         search?: string;
         role?: string;
+        provider?: string;
     }) => {
         const { data } = await apiClient.get("/api/admin/users", { params });
         return data;

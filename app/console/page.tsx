@@ -52,7 +52,11 @@ export default function AdminDashboardPage() {
                     title="Total Users"
                     value={stats?.totalUsers?.toLocaleString() || "0"}
                     icon={<Users className="h-5 w-5" />}
-                    description="Registered accounts"
+                    description={
+                        stats?.botAccounts
+                            ? `Registered accounts (+${stats.botAccounts} matchmaking bots)`
+                            : "Registered accounts"
+                    }
                 />
                 <StatCard
                     title="Active Today"

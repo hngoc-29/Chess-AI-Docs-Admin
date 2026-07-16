@@ -12,8 +12,8 @@ interface LiveMatch {
     moveCount: number;
     whiteTimeLeftMs: number;
     blackTimeLeftMs: number;
-    white: { displayName: string; elo: number; connected: boolean };
-    black: { displayName: string; elo: number; connected: boolean };
+    white: { displayName: string; elo: number; connected: boolean; isBot?: boolean };
+    black: { displayName: string; elo: number; connected: boolean; isBot?: boolean };
     settings: { mode: "ranked" | "custom" | "campaign" };
     spectatorCount: number;
 }
@@ -22,6 +22,8 @@ interface CompletedMatch {
     id: string;
     white_name: string | null;
     black_name: string | null;
+    white_is_bot?: number;
+    black_is_bot?: number;
     winner_id: string | null;
     white_id: string;
     result_type: string;
@@ -90,11 +92,11 @@ export default function MatchesPage() {
                                 </div>
                                 <div className="text-sm space-y-1">
                                     <div className={`flex justify-between ${room.turn === "w" ? "font-semibold" : ""}`}>
-                                        <span>♔ {room.white.displayName}</span>
+                                        <span>♔ {room.white.displayName}{room.white.isBot && <BotDot />}</span>
                                         <span className="font-mono tabular-nums text-muted-foreground">{room.white.elo}</span>
                                     </div>
                                     <div className={`flex justify-between ${room.turn === "b" ? "font-semibold" : ""}`}>
-                                        <span>♚ {room.black.displayName}</span>
+                                        <span>♚ {room.black.displayName}{room.black.isBot && <BotDot />}</span>
                                         <span className="font-mono tabular-nums text-muted-foreground">{room.black.elo}</span>
                                     </div>
                                 </div>
@@ -161,13 +163,13 @@ export default function MatchesPage() {
                                         <tr key={m.id} className="hover:bg-secondary/50">
                                             <td className="px-6 py-4 text-sm">
                                                 <div className={whiteWon ? "font-semibold" : ""}>
-                                                    {m.white_name ?? "Unknown"}{" "}
+                                                    {m.white_name ?? "Unknown"}{!!m.white_is_bot && <BotDot />}{" "}
                                                     <span className="text-muted-foreground">
                                                         <span className="font-mono tabular-nums">({m.white_elo_before}→{m.white_elo_after})</span>
                                                     </span>
                                                 </div>
                                                 <div className={!whiteWon && !isDraw ? "font-semibold" : ""}>
-                                                    {m.black_name ?? "Unknown"}{" "}
+                                                    {m.black_name ?? "Unknown"}{!!m.black_is_bot && <BotDot />}{" "}
                                                     <span className="text-muted-foreground">
                                                         <span className="font-mono tabular-nums">({m.black_elo_before}→{m.black_elo_after})</span>
                                                     </span>
@@ -230,5 +232,17 @@ export default function MatchesPage() {
                 </div>
             </div>
         </div>
+    );
+}
+
+/** Small inline marker for a bot-controlled seat - see src/bot/ on the backend. */
+function BotDot() {
+    return (
+        <span
+            className="ml-1 inline-block rounded border border-gold/40 px-1 text-[9px] font-semibold uppercase tracking-wide text-gold align-middle"
+            title="Matchmaking bot"
+        >
+            Bot
+        </span>
     );
 }
